@@ -92,7 +92,10 @@ Our core machine learning modeling utilizes a hybrid deep feature extraction and
   - `scripts/chemeleon_feature_extraction.py`: Performs chunked embedding extraction on SMILES with custom molecule padding and error-handling.
 
 > [!IMPORTANT]
-> **【重要】** 本リポジトリで公開しているPythonスクリプト（モデル生成および特徴量抽出）は、モデル生成手法의 概要を伝えるための**サンプルコード**です。ディレクトリパスやファイル名などは、実際にご自身のローカル実行環境やフォルダ構成に合わせて適宜カスタマイズして実行していただく必要があります。
+> **【重要 / Important Notice】** 
+> 本リポジトリで公開しているPythonスクリプト（モデル生成および特徴量抽出）は、モデル生成手法の概要を伝えるための**サンプルコード**です。ディレクトリパスやファイル名などは、実際にご自身のローカル実行環境やフォルダ構成に合わせて適宜カスタマイズして実行していただく必要があります。
+> 
+> *The Python scripts provided in this repository (for model generation and feature extraction) are illustrative **sample implementations** designed to demonstrate the conceptual modeling workflow. You must customize the directory paths, filenames, and environment settings to align with your local computing environment and folder structures before execution.*
 
 ### Step ③: Multi-Modal Feature Integration (KNIME)
 * **KNIME Workflow Hub**: [Feature Merging & Table Integration](https://hub.knime.com/a/UxQ1d20UmkO-HoA_)
@@ -104,7 +107,14 @@ Our core machine learning modeling utilizes a hybrid deep feature extraction and
   2. **Model Screening**: Evaluated multiple estimators (Random Forest, XGBoost, CatBoost, ExtraTrees, LightGBM).
   3. **Optimization**: **LightGBM** was selected as the champion model. We performed hyperparameter tuning via Optuna/Randomized Search nodes.
   4. **Ensembling**: Applied final model blending to stabilize Out-of-Distribution (OOD) predictions.
-* *Note: The PyCaret model optimization script and setup logs will be added to this repository shortly.*
+* **Scripts**:
+  - `scripts/pycaret_lgb_modeling.py`: Runs the Automated Machine Learning (AutoML) pipeline, executes external 5-fold cross-validation, tunes hyperparameters for LightGBM, and saves finalized model weights.
+
+> [!IMPORTANT]
+> **【重要 / Important Notice】** 
+> 本リポジトリで公開しているPythonスクリプト（モデル生成、特徴量抽出、およびPyCaretモデリング）は、モデル生成・最適化手法の概要を伝えるための**サンプルコード**です。ディレクトリパスやファイル名などは、実際にご自身のローカル実行環境やフォルダ構成に合わせて適宜カスタマイズして実行していただく必要があります。
+> 
+> *The Python scripts provided in this repository (for model generation, feature extraction, and PyCaret modeling) are illustrative **sample implementations** designed to demonstrate the conceptual modeling and optimization workflow. You must customize the directory paths, filenames, and environment settings to align with your local computing environment and folder structures before execution.*
 
 ### Step ⑤: Post-Processing & Submission Formatting (KNIME)
 * **KNIME Workflow Hub**: [Final Prediction Formatting](https://hub.knime.com/a/UxQ1d20UmkO-HoA_)
@@ -122,8 +132,10 @@ We are organizing this repository to separate the visual workflows from the Pyth
 ├── workflows/              <-- Exported KNIME workflow files (.knwf) (Planned)
 └── scripts/                <-- Python source code
     ├── requirements_chemprop.txt
+    ├── requirements_pycaret.txt
     ├── chemeleon_model_training.py       <-- Phase 2 integration & model training script
-    └── chemeleon_feature_extraction.py   <-- Chunk-based FFN embedding extraction script
+    ├── chemeleon_feature_extraction.py   <-- Chunk-based FFN embedding extraction script
+    └── pycaret_lgb_modeling.py           <-- AutoML-based LightGBM tuning & modeling script
 ```
 
 ---

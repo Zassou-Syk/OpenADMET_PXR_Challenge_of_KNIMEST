@@ -1,3 +1,14 @@
+# =============================================================================
+# ACADEMIC & REPRESENTATIVE REFERENCE USE ONLY
+# =============================================================================
+# IMPORTANT NOTICE:
+# This file provides a representative and generic specification of library 
+# dependencies for reproducing the D-MPNN model training and molecular embedding 
+# extraction workflow. Users are expected to modify, append, or customize 
+# these package specifications (e.g., aligning CUDA Toolkit, PyTorch runtime, 
+# and compatible compiler/RDKit builds) to align precisely with their local 
+# hardware architectures and local workstation system configurations.
+# =============================================================================
 # Dependencies for CheMeleon-Initialized D-MPNN Feature Extraction
 # Standard installation recommended in a dedicated conda or virtual environment:
 #   conda create -n chemprop2 python=3.10

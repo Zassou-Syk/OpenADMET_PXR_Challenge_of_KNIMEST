@@ -1,0 +1,22 @@
+# =============================================================================
+# ACADEMIC & REPRESENTATIVE REFERENCE USE ONLY
+# =============================================================================
+# IMPORTANT NOTICE:
+# This file provides a representative and generic specification of library 
+# dependencies for reproducing the PyCaret (LightGBM) Automated Machine Learning 
+# (AutoML) regression pipeline. Users are expected to modify, append, or customize 
+# these package specifications (e.g., matching underlying scikit-learn, LightGBM, 
+# and compatible interpreter environments) to align precisely with their local 
+# computing resource constraints and local workstation system configurations.
+# =============================================================================
+# Dependencies for PyCaret (LightGBM) Automated Machine Learning Optimization
+# Standard installation recommended in a dedicated conda or virtual environment:
+#   conda create -n pycaret_env python=3.10
+#   conda activate pycaret_env
+#   pip install -r requirements_pycaret.txt
+
+pycaret>=3.2.0
+lightgbm>=4.0.0
+pandas>=2.0.0
+numpy<2.0.0
+scikit-learn>=1.2.0
