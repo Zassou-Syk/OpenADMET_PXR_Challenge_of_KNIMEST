@@ -15,15 +15,20 @@ import glob
 import sys
 import shutil
 
-BASE_DIR = Path("/home/zasso/projects/openadmet2026_PXR/pxr-challenge-train-test")
+# =============================================================================
+# 1. パス設定（実行環境に合わせて適宜書き換えてください）
+# =============================================================================
+# ローカルプロジェクトのベースディレクトリ（例: Path(".") または特定の絶対パス）
+BASE_DIR = Path(".")
 
-# 出力先フォルダ（ご指定）
-DESCRIPTOR_DIR = BASE_DIR / "2026_0614_Phase2_traindata"
+# 抽出した特徴量の出力先フォルダ
+DESCRIPTOR_DIR = BASE_DIR / "data" / "processed"
 DESCRIPTOR_DIR.mkdir(parents=True, exist_ok=True)
 
-MODEL_DIR = BASE_DIR / "Modeling_Result" / "ChemProp_Phase2_20260614_230144" / "final_model" / "model_0"
-TRAIN_SMILES_PATH = BASE_DIR / "Modeling_Result" / "ChemProp_Phase2_20260614_230144" / "tmp" / "train_valid_val.csv"
-TEST_SMILES_PATH  = BASE_DIR / "Modeling_Result" / "ChemProp_Phase2_20260614_230144" / "tmp" / "test.csv"
+# 学習済みのChemPropモデルおよび中間データ（SMILES CSV）の格納場所
+MODEL_DIR = BASE_DIR / "models" / "chemprop_model"
+TRAIN_SMILES_PATH = BASE_DIR / "data" / "processed" / "train_valid_val.csv"
+TEST_SMILES_PATH  = BASE_DIR / "data" / "processed" / "test.csv"
 
 MODEL_PATH = MODEL_DIR / "best.pt"
 

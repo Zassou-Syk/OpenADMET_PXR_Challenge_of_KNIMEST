@@ -30,12 +30,12 @@ from typing import Dict, List
 
 
 # =============================================================================
-# 1. 定数・パス設定（Phase2 用）
+# 1. 定数・パス設定（Phase2 用・環境に合わせて書き換えてください）
 # =============================================================================
 
-BASE_DIR = Path("/home/zasso/projects/openadmet2026_PXR/pxr-challenge-train-test")
+BASE_DIR = Path(".")
 # ChemProp 用のデータディレクトリ（CSV が入っている場所）
-DATA_DIR = BASE_DIR / "2026_0614_Phase2_traindata"
+DATA_DIR = BASE_DIR / "data" / "raw"
 # モデリング結果を保存するルートディレクトリ
 RESULT_ROOT = BASE_DIR / "Modeling_Result"
 
