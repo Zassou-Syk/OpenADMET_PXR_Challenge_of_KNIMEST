@@ -1,0 +1,28 @@
+# Systems
+.DS_Store
+Thumbs.db
+*.log
+
+# KNIME temporary files and caches
+*.bak
+*.tmp
+.metadata/
+.recommenders/
+knime-workspace/
+knime.log
+
+# Large data files (Raw & Processed)
+# Recommend downloading raw datasets directly from the Hugging Face links in README.md
+data/raw/
+data/processed/
+*.csv
+*.sdf
+*.zip
+*.tar.gz
+*.gz
+
+# Model weights
+models/*.pkl
+models/*.pt
+models/*.h5
+models/*.onnx
