@@ -1,0 +1,11 @@
+# Dependencies for CheMeleon-Initialized D-MPNN Feature Extraction
+# Standard installation recommended in a dedicated conda or virtual environment:
+#   conda create -n chemprop2 python=3.10
+#   conda activate chemprop2
+#   pip install -r requirements_chemprop.txt
+
+chemprop>=2.0.0
+rdkit>=2023.03.1
+pandas>=2.0.0
+numpy<2.0.0
+torch>=2.0.0
