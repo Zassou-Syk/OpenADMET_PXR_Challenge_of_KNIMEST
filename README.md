@@ -92,7 +92,7 @@ Our core machine learning modeling utilizes a hybrid deep feature extraction and
   - `scripts/chemeleon_feature_extraction.py`: Performs chunked embedding extraction on SMILES with custom molecule padding and error-handling.
 
 > [!IMPORTANT]
-> **【重要】** 本リポジトリで公開しているPythonスクリプト（モデル生成および特徴量抽出）は、モデル生成手法의 概要を伝えるための**サンプルコード**です。ディレクトリパスやファイル名などは、実際にご自身のローカル実行環境やフォルダ構成に合わせて適宜カスタマイズして実行していただく必要があります。
+> **【重要】** 本リポジトリで公開しているPythonスクリプト（モデル生成および特徴量抽出）は、モデル生成手法概要を伝えるための**サンプルコード**です。ディレクトリパスやファイル名などは、実際にご自身のローカル実行環境やフォルダ構成に合わせて適宜カスタマイズして実行していただく必要があります。
 
 ### Step ③: Multi-Modal Feature Integration (KNIME)
 * **KNIME Workflow Hub**: [Feature Merging & Table Integration](https://hub.knime.com/a/UxQ1d20UmkO-HoA_)
