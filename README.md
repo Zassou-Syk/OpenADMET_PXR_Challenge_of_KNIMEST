@@ -85,9 +85,14 @@ Our core machine learning modeling utilizes a hybrid deep feature extraction and
 * **KNIME Workflow Hub**: [Data Preparation for Chemprop2](https://hub.knime.com/a/T1SYbYoe5K9TxKK-)
 * **Method**: Prepared high-density tables matching ChemProp v2 formatting standards (standardizing SMILES representations, removing redundant metadata, and aligning regression targets).
 
-### Step ②: CheMeleon-Initialized D-MPNN Feature Extraction (Python)
-* **Method**: Using a dedicated PyTorch-enabled virtual environment, we loaded **CheMeleon**, a foundation molecular representation model. We utilized ChemProp v2 to load pre-trained weights and extracted the **Feed-Forward Network (FFN) Embeddings** from the latent layer. This represents each molecule as a rich information-dense deep vector capturing subtle local-and-global chemical topologies.
-* *Note: The Python extraction script and dependency configurations (`requirements_chemprop.txt`) will be added to this repository shortly.*
+### Step ②: CheMeleon-Initialized D-MPNN Feature Extraction & Model Training (Python)
+* **Method**: Using a dedicated PyTorch-enabled virtual environment, we loaded **CheMeleon**, a foundation molecular representation model. We utilized ChemProp v2 to load pre-trained weights, perform hyperparameter optimization, train our model, and extract the **Feed-Forward Network (FFN) Embeddings** from the latent layer. This represents each molecule as a rich information-dense deep vector capturing subtle local-and-global chemical topologies.
+* **Scripts**:
+  - `scripts/chemeleon_model_training.py`: Integrates 5-fold cross-validation for hyperparameter tuning, model training, and predictions on Phase 2 unblinded datasets.
+  - `scripts/chemeleon_feature_extraction.py`: Performs chunked embedding extraction on SMILES with custom molecule padding and error-handling.
+
+> [!IMPORTANT]
+> **【重要】** 本リポジトリで公開しているPythonスクリプト（モデル生成および特徴量抽出）は、モデル生成手法의 概要を伝えるための**サンプルコード**です。ディレクトリパスやファイル名などは、実際にご自身のローカル実行環境やフォルダ構成に合わせて適宜カスタマイズして実行していただく必要があります。
 
 ### Step ③: Multi-Modal Feature Integration (KNIME)
 * **KNIME Workflow Hub**: [Feature Merging & Table Integration](https://hub.knime.com/a/UxQ1d20UmkO-HoA_)
@@ -107,19 +112,18 @@ Our core machine learning modeling utilizes a hybrid deep feature extraction and
 
 ---
 
-## 🛠️ Repository Directory & Setup (Planned)
+## 🛠️ Repository Directory & Setup
 
 We are organizing this repository to separate the visual workflows from the Python execution scripts:
 
 ```
 ├── README.md               <-- You are here
 ├── .gitignore              <-- Tailored for KNIME temporary files and Python virtual environments
-├── workflows/              <-- Exported KNIME workflow files (.knwf)
+├── workflows/              <-- Exported KNIME workflow files (.knwf) (Planned)
 └── scripts/                <-- Python source code
     ├── requirements_chemprop.txt
-    ├── requirements_pycaret.txt
-    ├── chemeleon_extraction.py
-    └── pycaret_optimization.py
+    ├── chemeleon_model_training.py       <-- Phase 2 integration & model training script
+    └── chemeleon_feature_extraction.py   <-- Chunk-based FFN embedding extraction script
 ```
 
 ---
